@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AdvisorPilot - Your AI Meeting Assistant for Financial Advisors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --gold: #d4a855;
+            --gold-light: #f5e6c8;
+            --cream: #fdfbf7;
+            --slate: #64748b;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.75rem;
+            color: var(--navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gold) 0%, #b8943f 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 0 100px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 168, 85, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 720px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--white);
+            border: 1px solid rgba(212, 168, 85, 0.3);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--slate);
+            margin-bottom: 24px;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: fadeUp 0.6s ease-out 0.1s both;
+        }
+
+        h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--slate);
+            margin-bottom: 40px;
+            max-width: 560px;
+            animation: fadeUp 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Form */
+        .signup-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.6s ease-out 0.3s both;
+        }
+
+        .signup-form input[type="email"] {
+            flex: 1;
+            min-width: 280px;
+            padding: 16px 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 2px solid rgba(15, 23, 42, 0.1);
+            border-radius: 12px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .signup-form input[type="email"]:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 4px rgba(212, 168, 85, 0.15);
+        }
+
+        .signup-form button {
+            padding: 16px 32px;
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 600;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .signup-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+        }
+
+        .form-note {
+            margin-top: 12px;
+            font-size: 0.875rem;
+            color: var(--slate);
+        }
+
+        /* Value Props */
+        .value-props {
+            padding: 80px 0;
+            background: var(--white);
+            border-top: 1px solid rgba(15, 23, 42, 0.05);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+        }
+
+        .props-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 48px;
+        }
+
+        .prop {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .prop-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--cream) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prop-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--gold);
+            fill: none;
+        }
+
+        .prop h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.375rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .prop p {
+            color: var(--slate);
+            font-size: 0.9375rem;
+        }
+
+        /* Stats */
+        .stats {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .stats-heading {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.75rem;
+            margin-bottom: 48px;
+            color: var(--slate);
+        }
+
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 48px 80px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Instrument Serif', serif;
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--navy);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--slate);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* CTA */
+        .cta {
+            padding: 100px 0;
+            background: var(--navy);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(212, 168, 85, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .cta h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 400;
+            color: var(--white);
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .cta p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+            font-size: 1.125rem;
+            position: relative;
+        }
+
+        .cta .signup-form {
+            justify-content: center;
+            position: relative;
+        }
+
+        .cta .signup-form input[type="email"] {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .cta .signup-form input[type="email"]::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .cta .signup-form input[type="email"]:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--gold);
+        }
+
+        .cta .signup-form button {
+            background: linear-gradient(135deg, var(--gold) 0%, #b8943f 100%);
+            color: var(--navy);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            background: var(--navy-light);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 640px) {
+            .signup-form {
+                flex-direction: column;
+            }
+            
+            .signup-form input[type="email"],
+            .signup-form button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                AdvisorPilot
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Built for Independent RIAs
+                    </div>
+                    <h1>Spend Time With Clients, <em>Not Paperwork</em></h1>
+                    <p class="hero-subtitle">Your AI meeting assistant that handles prep, notes, CRM updates, and follow-ups — so you can focus on what matters: building relationships.</p>
+                    <form class="signup-form" action="https://formspree.io/f/xbddrqzo" method="POST">
+                        <input type="email" name="email" placeholder="Enter your work email" required>
+                        <button type="submit">Get Early Access</button>
+                    </form>
+                    <p class="form-note">Join the waitlist. We'll notify you when spots open up.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="value-props">
+            <div class="container">
+                <div class="props-grid">
+                    <div class="prop">
+                        <div class="prop-icon">
+                            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>Reclaim 5+ Hours Weekly</h3>
+                        <p>Stop spending 30+ minutes per meeting on prep and follow-up. AdvisorPilot handles it automatically.</p>
+                    </div>
+                    <div class="prop">
+                        <div class="prop-icon">
+                            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+                        </div>
+                        <h3>CRM Updates Done</h3>
+                        <p>Meeting notes, action items, and client updates flow directly into Redtail, Wealthbox, or your CRM.</p>
+                    </div>
+                    <div class="prop">
+                        <div class="prop-icon">
+                            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                        </div>
+                        <h3>Compliance-Ready</h3>
+                        <p>Every meeting documented with timestamps, key decisions, and client requests for your records.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="container">
+                <p class="stats-heading">The admin burden is real</p>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-number">5.2</div>
+                        <div class="stat-label">Hours/week on meeting admin</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">$50B</div>
+                        <div class="stat-label">Lost to administrative drag</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Advisors want AI to help</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Get Your Time Back?</h2>
+                <p>Be among the first advisors to experience AdvisorPilot.</p>
+                <form class="signup-form" action="https://formspree.io/f/xbddrqzo" method="POST">
+                    <input type="email" name="email" placeholder="Your email address" required>
+                    <button type="submit">Join the Waitlist</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 AdvisorPilot. Built for independent financial advisors.</p>
+        </div>
+    </footer>
+</body>
+</html>
